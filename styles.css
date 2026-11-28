@@ -140,6 +140,9 @@ a { color: inherit; }
 
 /* 4. UTILIDADES Y REJILLA -------------------------------------------------- */
 
+/* Texto que no se parte en dos líneas (lemas en inglés y francés) */
+.nowrap { white-space: nowrap; }
+
 .sr-only {
   position: absolute !important;
   width: 1px; height: 1px;
@@ -466,9 +469,12 @@ a { color: inherit; }
   color: var(--cream-2);
   text-align: center;
 }
-.nav-motto span { color: var(--accent); margin-inline: 0.5em; }
+.nav-motto span[aria-hidden="true"] { color: var(--accent); margin-inline: 0.5em; }
 
-@media (min-width: 1024px) {
+/* Menú en línea a partir de 1200 px: por debajo no caben a la vez los enlaces, el
+   selector de idioma y el botón de compra (sobre todo en francés), así que hasta
+   1199 px se usa el botón ☰, como en la tableta. */
+@media (min-width: 1200px) {
   .menu-toggle { display: none; }
   .site-nav {
     position: static;
@@ -510,19 +516,49 @@ a { color: inherit; }
 @media (min-width: 768px) {
   .header-buy {
     display: inline-flex;
-    order: 2;
+    order: 3;
     min-height: 40px;
-    margin: 0 12px 0 auto;
+    margin: 0 12px 0 16px;
     padding: 0 1.1rem;
     font-size: 0.6875rem;
   }
-  .menu-toggle { order: 3; }
   /* Con el menú abierto se esconde: el menú ya lleva su propio botón de compra */
   .menu-open .header-buy { visibility: hidden; }
 }
-@media (min-width: 1024px) {
-  .site-nav { margin-left: auto; }
-  .header-buy { margin: 0 0 0 clamp(24px, 2.6vw, 44px); }
+@media (min-width: 1200px) {
+  .site-nav { order: 1; margin-left: auto; }
+  .header-buy { margin: 0 0 0 clamp(16px, 1.8vw, 32px); }
+}
+
+/* Selector de idioma (ES · EN · FR): siempre visible en la cabecera, también con
+   el menú del móvil abierto. Orden en la barra: logo, menú (escritorio), idioma,
+   botón de compra y botón del menú (móvil y tableta). */
+.menu-toggle { order: 4; }
+.lang-switch {
+  position: relative;
+  z-index: 2;
+  order: 2;
+  display: flex;
+  align-items: center;
+  margin: 0 4px 0 auto;
+}
+.lang-switch a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  min-height: 44px;
+  padding: 0 3px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--cream-2);
+  text-decoration: none;
+  transition: color 0.25s var(--ease);
+}
+.lang-switch a:hover { color: var(--cream); }
+.lang-switch a[aria-current] { color: var(--accent); }
+@media (min-width: 1200px) {
+  .lang-switch { margin: 0 0 0 clamp(16px, 1.8vw, 32px); }
 }
 
 
@@ -801,6 +837,9 @@ a { color: inherit; }
 }
 .manifesto-words span { display: block; margin-right: calc(-1 * var(--track-head)); }
 .manifesto-words span + span { margin-top: 0.08em; }
+/* Palabra más larga en inglés y francés (Self-improvement, Dépassement de soi):
+   un poco más pequeña para que quepa sin desbordar. */
+.manifesto-words .mw-long { font-size: min(1em, 5.6vw, 5.25rem); }
 .descriptor {
   margin: clamp(40px, 6vw, 72px) auto 0;
   max-width: 30ch;
@@ -1315,10 +1354,12 @@ a { color: inherit; }
   text-align: center;
   text-transform: uppercase;
 }
+/* En francés el lema es más largo (Dépassement de soi): puede partirse en dos líneas */
+:lang(fr) .brand-card-motto { white-space: normal; text-wrap: balance; }
 @media (min-width: 480px) {
   .brand-card-motto { letter-spacing: 0.24em; }
 }
-.brand-card-motto span { margin-inline: 0.7em; color: rgba(20, 20, 22, 0.35); }
+.brand-card-motto span[aria-hidden="true"] { margin-inline: 0.7em; color: rgba(20, 20, 22, 0.35); }
 .brand-copy { grid-column: 1 / -1; }
 .brand-copy .h2 { margin-bottom: 28px; }
 .brand-copy p:not(.eyebrow) { color: var(--cream-2); max-width: 52ch; }
@@ -1553,6 +1594,11 @@ a { color: inherit; }
   text-decoration: none;
 }
 .page-simple .header-back:hover { color: var(--accent); }
+/* Con el selector de idioma, "Volver a la web" va a su derecha */
+.page-simple .header-back { order: 3; margin-left: 12px; }
+@media (max-width: 359px) {
+  .page-simple .lang-switch ~ .header-back { display: none; }
+}
 
 .legal {
   padding: calc(var(--header-h) + clamp(56px, 8vw, 120px)) 0 var(--section-y);

@@ -23,30 +23,63 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script src="main.js" defer></script>
+<script>
+  /* La página 404 sale en el idioma de la carpeta: /en/… en inglés y /fr/… en francés
+     (en cualquier otra ruta, en español). Los enlaces llevan a la web en ese idioma. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var m = location.pathname.match(/\/(en|fr)(\/|$)/);
+    if (!m) return;
+    var T = {
+      en: { title: 'Page not found · JR ATHLETICS', skip: 'Skip to content', back: 'Back to the website',
+            h1: 'This page does not exist.', p: 'The link may be mistyped, or the page may have moved.',
+            mark: 'Registered trademark', legal: 'Legal notice', privacy: 'Privacy',
+            home: 'JR ATHLETICS, go to the home page', homeHref: 'en/',
+            legalHref: 'en/legal-notice.html', privacyHref: 'en/privacy.html' },
+      fr: { title: 'Page introuvable · JR ATHLETICS', skip: 'Aller au contenu', back: 'Retour au site',
+            h1: 'Cette page n’existe pas.', p: 'Le lien est peut-être mal écrit, ou la page a été déplacée.',
+            mark: 'Marque déposée', legal: 'Mentions légales', privacy: 'Confidentialité',
+            home: 'JR ATHLETICS, aller à la page d’accueil', homeHref: 'fr/',
+            legalHref: 'fr/mentions-legales.html', privacyHref: 'fr/confidentialite.html' }
+    }[m[1]];
+    document.documentElement.lang = m[1];
+    document.title = T.title;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) {
+      if (T[el.getAttribute('data-t')]) el.textContent = T[el.getAttribute('data-t')];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t-home]'), function (el) {
+      el.setAttribute('href', T.homeHref);
+      if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', T.home);
+    });
+    var legal = document.querySelector('[data-t="legal"]');
+    var privacy = document.querySelector('[data-t="privacy"]');
+    if (legal) legal.setAttribute('href', T.legalHref);
+    if (privacy) privacy.setAttribute('href', T.privacyHref);
+  });
+</script>
 </head>
 <body class="page-simple">
 
-<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<a class="skip-link" href="#contenido" data-t="skip">Saltar al contenido</a>
 
 <header class="site-header" data-header>
   <div class="container header-bar">
-    <a class="header-logo" href="./" aria-label="JR ATHLETICS, ir a la página principal">
+    <a class="header-logo" href="./" aria-label="JR ATHLETICS, ir a la página principal" data-t-home>
       <span class="logo logo--header">
         <img src="media/logo/jr-monograma-blanco.svg" alt="" width="52" height="38" decoding="async"
              onerror="this.parentNode.classList.add('no-img');this.remove()">
         <span class="logo-text">JR ATHLETICS</span>
       </span>
     </a>
-    <a class="header-back" href="./">Volver a la web</a>
+    <a class="header-back" href="./" data-t="back" data-t-home>Volver a la web</a>
   </div>
 </header>
 
 <main id="contenido" class="notfound">
   <div>
     <p class="notfound-code" aria-hidden="true">404</p>
-    <h1>Esta página no existe.</h1>
-    <p>Puede que el enlace esté mal escrito o que la página se haya movido.</p>
-    <a class="btn btn--accent" href="./">Volver a la web</a>
+    <h1 data-t="h1">Esta página no existe.</h1>
+    <p data-t="p">Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+    <a class="btn btn--accent" href="./" data-t="back" data-t-home>Volver a la web</a>
   </div>
 </main>
 
@@ -57,10 +90,10 @@
            onerror="this.parentNode.classList.add('no-img');this.remove()">
       <span class="logo-text">JR ATHLETICS</span>
     </span>
-    <p class="footer-legal">© <span data-year>2026</span> JR ATHLETICS · Marca registrada</p>
+    <p class="footer-legal">© <span data-year>2026</span> JR ATHLETICS · <span data-t="mark">Marca registrada</span></p>
     <ul class="footer-links" role="list">
-      <li><a href="aviso-legal.html">Aviso legal</a></li>
-      <li><a href="privacidad.html">Privacidad</a></li>
+      <li><a href="aviso-legal.html" data-t="legal">Aviso legal</a></li>
+      <li><a href="privacidad.html" data-t="privacy">Privacidad</a></li>
     </ul>
   </div>
 </footer>
