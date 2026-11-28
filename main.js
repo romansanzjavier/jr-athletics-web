@@ -117,6 +117,112 @@ var DATOS = {
     videoMontaje: 'media/video/montaje.mp4',
     posterMontaje: 'media/video/montaje-poster-1600.jpg',
     videoYouTube: ''
+  },
+
+  /* Textos que no están en el HTML porque los escribe este archivo
+     (botón del menú, ventana de vídeo y carruseles del móvil). */
+  interfaz: {
+    abrirMenu: 'Abrir menú',
+    cerrarMenu: 'Cerrar menú',
+    videoBanco: 'Vídeo del TX-11',
+    videoMontaje: 'Montaje del TX-11',
+    carruselPosiciones: 'Posiciones del banco',
+    carruselEjercicios: 'Ejercicios con el banco',
+    desliza: ' (desliza para ver más)'
+  }
+};
+
+
+/* =========================================================================
+   TRADUCCIONES — la web en inglés (en/) y en francés (fr/).
+   Cada idioma repite los textos de DATOS en el MISMO ORDEN (especificaciones,
+   pack y bandas). Las cifras, los enlaces, los colores, los kilos y los vídeos
+   salen siempre de DATOS, así que no se repiten aquí.
+   Si cambias un texto en español en DATOS, cambia también su traducción aquí.
+   Las filas que en DATOS valen null no se muestran en ningún idioma.
+   ========================================================================= */
+var TRADUCCIONES = {
+
+  en: {
+    especificaciones: [
+      { etiqueta: 'Backrest', valor: 'Adjustable to {respaldo} positions' },
+      { etiqueta: 'Positions of use', valor: 'Flat and incline' },
+      { etiqueta: 'Preacher curl pad', valor: 'Adjustable to {predicador} heights' },
+      { etiqueta: 'Leg extension', valor: 'Front attachment' },
+      { etiqueta: 'Frame', valor: 'Foldable' },
+      { etiqueta: 'Padding', valor: 'High density' },
+      { etiqueta: 'Rollers and footrest', valor: 'Lower hold-down rollers and footrest bar with grips' },
+      { etiqueta: 'Dumbbell holder', valor: 'With locking collar' },
+      { etiqueta: 'Safety', valor: 'Safety pins' },
+      { etiqueta: 'Finish', valor: 'Cyan piping and JR logo stamped on the backrest' },
+      { etiqueta: 'Dimensions', valor: null },
+      { etiqueta: 'Product weight', valor: null },
+      { etiqueta: 'Maximum user weight', valor: null },
+      { etiqueta: 'Warranty', valor: null }
+    ],
+    pack: [
+      'The TX-11 bench with all its parts',
+      '{bandas} resistance bands, from lightest to strongest: yellow (2 to 7 kg), red (7 to 16 kg), black (11 to 29 kg) and purple (16 to 39 kg)',
+      'Carry bag for the bands with the JR ATHLETICS logo',
+      'Printed user manual in Spanish',
+      'Wrench and all the hardware for assembly'
+    ],
+    bandas: [
+      { color: 'Yellow', dureza: 'Light' },
+      { color: 'Red',    dureza: 'Medium' },
+      { color: 'Black',  dureza: 'Heavy' },
+      { color: 'Purple', dureza: 'Extra heavy' }
+    ],
+    interfaz: {
+      abrirMenu: 'Open menu',
+      cerrarMenu: 'Close menu',
+      videoBanco: 'TX-11 video',
+      videoMontaje: 'TX-11 assembly',
+      carruselPosiciones: 'Bench positions',
+      carruselEjercicios: 'Exercises with the bench',
+      desliza: ' (swipe to see more)'
+    }
+  },
+
+  fr: {
+    especificaciones: [
+      { etiqueta: 'Dossier', valor: 'Réglable sur {respaldo} positions' },
+      { etiqueta: 'Positions d’utilisation', valor: 'À plat et incliné' },
+      { etiqueta: 'Pupitre à biceps', valor: 'Réglable sur {predicador} hauteurs' },
+      { etiqueta: 'Extension des jambes', valor: 'Accessoire frontal' },
+      { etiqueta: 'Structure', valor: 'Pliable' },
+      { etiqueta: 'Rembourrage', valor: 'Haute densité' },
+      { etiqueta: 'Rouleaux et repose-pieds', valor: 'Rouleaux inférieurs de maintien et barre repose-pieds avec poignées' },
+      { etiqueta: 'Support pour haltère', valor: 'Avec collier de serrage' },
+      { etiqueta: 'Sécurité', valor: 'Goupilles de sécurité' },
+      { etiqueta: 'Finition', valor: 'Passepoils cyan et logo JR marqué sur le dossier' },
+      { etiqueta: 'Dimensions', valor: null },
+      { etiqueta: 'Poids du produit', valor: null },
+      { etiqueta: 'Poids maximal de l’utilisateur', valor: null },
+      { etiqueta: 'Garantie', valor: null }
+    ],
+    pack: [
+      'Le banc TX-11 avec toutes ses pièces',
+      '{bandas} bandes élastiques de résistance, de la plus souple à la plus forte : jaune (2 à 7 kg), rouge (7 à 16 kg), noire (11 à 29 kg) et violette (16 à 39 kg)',
+      'Sac de transport pour les bandes avec le logo JR ATHLETICS',
+      'Manuel d’utilisation imprimé en espagnol',
+      'Clé plate et toute la visserie pour le montage'
+    ],
+    bandas: [
+      { color: 'Jaune',    dureza: 'Légère' },
+      { color: 'Rouge',    dureza: 'Moyenne' },
+      { color: 'Noire',    dureza: 'Forte' },
+      { color: 'Violette', dureza: 'Très forte' }
+    ],
+    interfaz: {
+      abrirMenu: 'Ouvrir le menu',
+      cerrarMenu: 'Fermer le menu',
+      videoBanco: 'Vidéo du TX-11',
+      videoMontaje: 'Montage du TX-11',
+      carruselPosiciones: 'Positions du banc',
+      carruselEjercicios: 'Exercices avec le banc',
+      desliza: ' (faites glisser pour voir la suite)'
+    }
   }
 };
 
@@ -138,6 +244,25 @@ var DATOS = {
   var autoplayAllowed = function () { return !reduceMotionQuery.matches && !saveData; };
   var hasIO = 'IntersectionObserver' in window;
 
+  /* Idioma de la página (<html lang="…">): es, en o fr. En español se usan los
+     textos de DATOS; en inglés y francés, los de TRADUCCIONES (con DATOS de respaldo). */
+  var LANG = (root.getAttribute('lang') || 'es').slice(0, 2).toLowerCase();
+  var T = (typeof TRADUCCIONES !== 'undefined' && TRADUCCIONES[LANG]) || null;
+  function texto(clave) {
+    return (T && T.interfaz && T.interfaz[clave]) || DATOS.interfaz[clave];
+  }
+
+  /* Carpeta raíz de la web (la de este archivo). Las páginas en inglés (en/) y en
+     francés (fr/) usan los mismos vídeos y fotos de media/ que la española. */
+  var RAIZ = (function () {
+    var s = document.currentScript;
+    return (s && s.src) ? s.src.replace(/[^\/?#]*([?#].*)?$/, '') : '';
+  })();
+  function ruta(path) {
+    if (!path || /^([a-z]+:)?\/\//i.test(path)) return path;
+    return RAIZ + String(path).replace(/^(\.\.\/)+/, '');
+  }
+
   /* Sustituye {clave} por la cifra correspondiente de DATOS.cifras */
   function fill(text) {
     return String(text).replace(/\{(\w+)\}/g, function (m, key) {
@@ -158,14 +283,15 @@ var DATOS = {
     // Tabla de especificaciones (solo filas con dato)
     $$('[data-lista="especificaciones"]').forEach(function (tbody) {
       tbody.textContent = '';
-      DATOS.especificaciones.forEach(function (row) {
+      DATOS.especificaciones.forEach(function (row, i) {
         if (row.valor === null || row.valor === undefined || row.valor === '') return;
         var tr = document.createElement('tr');
         var th = document.createElement('th');
         var td = document.createElement('td');
+        var trad = (T && T.especificaciones && T.especificaciones[i]) || {};
         th.scope = 'row';
-        th.textContent = row.etiqueta;
-        td.textContent = fill(row.valor);
+        th.textContent = trad.etiqueta || row.etiqueta;
+        td.textContent = fill(trad.valor || row.valor);
         tr.appendChild(th);
         tr.appendChild(td);
         tbody.appendChild(tr);
@@ -175,9 +301,9 @@ var DATOS = {
     // Contenido de la caja
     $$('[data-lista="pack"]').forEach(function (list) {
       list.textContent = '';
-      DATOS.pack.forEach(function (item) {
+      DATOS.pack.forEach(function (item, i) {
         var li = document.createElement('li');
-        li.textContent = fill(item);
+        li.textContent = fill((T && T.pack && T.pack[i]) || item);
         list.appendChild(li);
       });
     });
@@ -185,7 +311,8 @@ var DATOS = {
     // Muestras de color de las bandas
     $$('[data-lista="bandas"]').forEach(function (list) {
       list.textContent = '';
-      DATOS.bandas.forEach(function (b) {
+      DATOS.bandas.forEach(function (b, i) {
+        var trad = (T && T.bandas && T.bandas[i]) || {};
         var li = document.createElement('li');
         li.className = 'swatch';
         var chip = document.createElement('span');
@@ -194,7 +321,7 @@ var DATOS = {
         chip.style.setProperty('--c', b.muestra);
         var name = document.createElement('span');
         name.className = 'swatch-name';
-        name.textContent = b.color;
+        name.textContent = trad.color || b.color;
         li.appendChild(chip);
         li.appendChild(name);
         if (b.resistencia) {
@@ -206,7 +333,7 @@ var DATOS = {
         if (b.dureza) {
           var level = document.createElement('span');
           level.className = 'swatch-level';
-          level.textContent = b.dureza;
+          level.textContent = trad.dureza || b.dureza;
           li.appendChild(level);
         }
         list.appendChild(li);
@@ -261,11 +388,11 @@ var DATOS = {
     var nav = $('[data-menu]');
     if (!toggle || !nav) return;
     var label = $('[data-menu-label]', toggle);
-    var desktop = window.matchMedia('(min-width: 1024px)');
+    var desktop = window.matchMedia('(min-width: 1200px)');   // menú en línea (styles.css)
 
     function setOpen(open, returnFocus) {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (label) label.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+      if (label) label.textContent = open ? texto('cerrarMenu') : texto('abrirMenu');
       root.classList.toggle('menu-open', open);
       if (open) {
         var first = $('a', nav);
@@ -330,7 +457,9 @@ var DATOS = {
   var filmOpen = false;   // mientras se ve un vídeo en la ventana, los de fondo esperan
 
   function videoReady(path) {
-    return !!(path && DATOS.videos && DATOS.videos[path] === true);
+    // En en/ y fr/ las rutas del HTML empiezan por "../": se comparan sin ese prefijo
+    var clave = String(path || '').replace(/^(\.\.\/)+/, '');
+    return !!(clave && DATOS.videos && DATOS.videos[clave] === true);
   }
 
   function playSafe(video) {
@@ -421,8 +550,8 @@ var DATOS = {
 
     var m = DATOS.multimedia;
     var sources = {
-      banco: { file: m.videoBanco, poster: m.posterBanco, title: 'Vídeo del TX-11', youtube: (m.videoYouTube || '').trim() },
-      montaje: { file: m.videoMontaje, poster: m.posterMontaje, title: 'Montaje del TX-11' }
+      banco: { file: m.videoBanco, poster: m.posterBanco, title: texto('videoBanco'), youtube: (m.videoYouTube || '').trim() },
+      montaje: { file: m.videoMontaje, poster: m.posterMontaje, title: texto('videoMontaje') }
     };
     var lastBtn = null;
     var pausedBg = [];
@@ -453,11 +582,11 @@ var DATOS = {
         player.appendChild(iframe);
       } else {
         var v = document.createElement('video');
-        v.src = src.file;
+        v.src = ruta(src.file);
         v.controls = true;
         v.playsInline = true;
         v.preload = 'auto';
-        if (src.poster) v.poster = src.poster;
+        if (src.poster) v.poster = ruta(src.poster);
         v.setAttribute('aria-label', src.title);
         player.appendChild(v);
         playSafe(v);
@@ -491,8 +620,8 @@ var DATOS = {
   function scrollers() {
     var narrow = window.matchMedia('(max-width: 1023px)');
     var tracks = [
-      [$('[data-versa-track]'), 'Posiciones del banco'],
-      [$('.train-track'), 'Ejercicios con el banco']
+      [$('[data-versa-track]'), texto('carruselPosiciones')],
+      [$('.train-track'), texto('carruselEjercicios')]
     ].filter(function (t) { return t[0]; });
     function update() {
       tracks.forEach(function (t) {
@@ -502,7 +631,7 @@ var DATOS = {
         if (narrow.matches) {
           el.setAttribute('tabindex', '0');
           if (!isList) el.setAttribute('role', 'region');
-          el.setAttribute('aria-label', t[1] + ' (desliza para ver más)');
+          el.setAttribute('aria-label', t[1] + texto('desliza'));
         } else {
           el.removeAttribute('tabindex');
           if (!isList) el.removeAttribute('role');
@@ -601,9 +730,22 @@ var DATOS = {
     $$('main .btn[data-amazon]').forEach(function (a) { ctaIO.observe(a); });
   }
 
+  /* ---------------------------------------------------------------------
+     8. Selector de idioma (ES · EN · FR): en la página principal se mantiene la
+        sección en la que estabas (#pack, #montaje…), que es la misma en los tres.
+     --------------------------------------------------------------------- */
+  function languages() {
+    $$('a[data-mantener-seccion]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (location.hash.length > 1) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+      });
+    });
+  }
+
   /* --------------------------------------------------------------------- */
   function init() {
     applyData();
+    languages();
     header();
     menu();
     reveal();
