@@ -19,7 +19,7 @@ var DATOS = {
   /* Cifras que aparecen en varios textos de la página (titulares, tarjetas,
      tabla). Cámbialas aquí y se actualizan en todos los sitios a la vez. */
   cifras: {
-    respaldo: 6,      // posiciones del respaldo
+    respaldo: 7,      // posiciones del respaldo: 85°, 53°, 41°, 30°, 17°, 0° y −30° (declinado)
     predicador: 3,    // alturas del soporte predicador
     carga: 300,       // kg de CARGA ESTÁTICA (no es peso máximo de usuario)
     bandas: 4         // bandas de resistencia incluidas
@@ -39,7 +39,7 @@ var DATOS = {
      las bandas tampoco porque tienen su propia sección justo encima. */
   especificaciones: [
     { etiqueta: 'Respaldo', valor: 'Regulable en {respaldo} posiciones' },
-    { etiqueta: 'Posiciones de uso', valor: 'Plano e inclinado' },
+    { etiqueta: 'Posiciones de uso', valor: 'Plano, inclinado y declinado (−30°)' },
     { etiqueta: 'Soporte predicador', valor: 'Regulable en {predicador} alturas' },
     { etiqueta: 'Extensión de piernas', valor: 'Accesorio frontal' },
     { etiqueta: 'Estructura', valor: 'Plegable' },
@@ -146,7 +146,7 @@ var TRADUCCIONES = {
   en: {
     especificaciones: [
       { etiqueta: 'Backrest', valor: 'Adjustable to {respaldo} positions' },
-      { etiqueta: 'Positions of use', valor: 'Flat and incline' },
+      { etiqueta: 'Positions of use', valor: 'Flat, incline and decline (−30°)' },
       { etiqueta: 'Preacher curl pad', valor: 'Adjustable to {predicador} heights' },
       { etiqueta: 'Leg extension', valor: 'Front attachment' },
       { etiqueta: 'Frame', valor: 'Foldable' },
@@ -187,7 +187,7 @@ var TRADUCCIONES = {
   fr: {
     especificaciones: [
       { etiqueta: 'Dossier', valor: 'Réglable sur {respaldo} positions' },
-      { etiqueta: 'Positions d’utilisation', valor: 'À plat et incliné' },
+      { etiqueta: 'Positions d’utilisation', valor: 'À plat, incliné et décliné (−30°)' },
       { etiqueta: 'Pupitre à biceps', valor: 'Réglable sur {predicador} hauteurs' },
       { etiqueta: 'Extension des jambes', valor: 'Accessoire frontal' },
       { etiqueta: 'Structure', valor: 'Pliable' },
